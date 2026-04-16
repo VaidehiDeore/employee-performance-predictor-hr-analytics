@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Insights Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-ui">
+    <div class="page-shell">
+        <header class="top-hero dashboard-hero">
+            <div class="hero-left">
+                <span class="mini-badge">Analytics Dashboard</span>
+                <h1>HR Insights Dashboard</h1>
+                <p>
+                    Monitor employee performance distribution, departmental trends,
+                    model behavior, and workforce signals in one place.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="/">Back to Predictor</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="glass-card kpi-card">
+                <span>Total Employees</span>
+                <strong>{{ stats.total_employees }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>High Performers</span>
+                <strong>{{ stats.high_count }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Medium Performers</span>
+                <strong>{{ stats.medium_count }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Low Performers</span>
+                <strong>{{ stats.low_count }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Avg Performance Score</span>
+                <strong>{{ stats.avg_score }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Avg Training Hours</span>
+                <strong>{{ stats.avg_training }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Avg Manager Score</span>
+                <strong>{{ stats.avg_manager }}</strong>
+            </div>
+            <div class="glass-card kpi-card">
+                <span>Avg Absences</span>
+                <strong>{{ stats.avg_absence }}</strong>
+            </div>
+        </section>
+
+        <section class="dashboard-grid premium-dashboard-grid">
+            {% for chart in chart_files %}
+            <div class="glass-card chart-card dark-chart-card">
+                <img src="{{ url_for('static', filename='charts/' + chart) }}" alt="{{ chart }}">
+                <p>{{ chart.replace('_', ' ').replace('.png', '').title() }}</p>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+</body>
+</html>

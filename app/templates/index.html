@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-ui">
+    <div class="page-shell">
+        <header class="top-hero">
+            <div class="hero-left">
+                <span class="mini-badge">AI + HR Analytics</span>
+                <h1>Employee Performance Predictor</h1>
+                <p>
+                    Predict employee performance, identify risks, and generate HR recommendations
+                    through a visually rich analytics dashboard.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="/dashboard">Open Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-right glass-card">
+                <div class="hero-stat">
+                    <span>Prediction Type</span>
+                    <strong>High / Medium / Low</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>Use Cases</span>
+                    <strong>Training, Promotion, Retention</strong>
+                </div>
+                <div class="hero-stat">
+                    <span>System Style</span>
+                    <strong>Neon HR Analytics UI</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="glass-card form-wrapper">
+            <div class="section-header">
+                <h2>Employee Input Console</h2>
+                <p>Enter employee metrics to generate a performance prediction and action plan.</p>
+            </div>
+
+            <form method="POST" class="premium-form">
+                <div class="form-section">
+                    <h3>Basic Profile</h3>
+                    <div class="form-grid">
+                        <input name="age" type="number" placeholder="Age" required>
+                        <select name="gender" required>
+                            <option value="">Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                        <select name="education" required>
+                            <option value="">Education</option>
+                            <option>Bachelors</option>
+                            <option>Masters</option>
+                            <option>MBA</option>
+                            <option>PhD</option>
+                        </select>
+                        <select name="department" required>
+                            <option value="">Department</option>
+                            <option>HR</option>
+                            <option>IT</option>
+                            <option>Sales</option>
+                            <option>Finance</option>
+                            <option>Marketing</option>
+                            <option>Operations</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Role & Salary</h3>
+                    <div class="form-grid">
+                        <input name="experience_years" type="number" placeholder="Experience Years" required>
+                        <input name="years_at_company" type="number" placeholder="Years at Company" required>
+                        <input name="manager_tenure" type="number" placeholder="Manager Tenure" required>
+                        <input name="monthly_salary" type="number" placeholder="Monthly Salary" required>
+
+                        <select name="salary_percentile_band" required>
+                            <option value="">Salary Band</option>
+                            <option>Low</option>
+                            <option>Mid</option>
+                            <option>Upper-Mid</option>
+                            <option>High</option>
+                        </select>
+                        <input name="projects_count" type="number" placeholder="Projects Count" required>
+                        <input name="promotions_in_2y" type="number" placeholder="Promotions in 2 Years" required>
+                        <select name="overtime" required>
+                            <option value="">Overtime</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Work & Delivery Signals</h3>
+                    <div class="form-grid">
+                        <input name="avg_task_delay_days" type="number" step="0.1" placeholder="Avg Task Delay Days" required>
+                        <input name="on_time_delivery_rate" type="number" step="0.01" placeholder="On-time Delivery Rate (0-1)" required>
+                        <input name="bug_count" type="number" placeholder="Bug Count" required>
+                        <input name="code_review_score" type="number" step="0.1" placeholder="Code Review Score (1-5)" required>
+
+                        <input name="story_points_completed" type="number" placeholder="Story Points Completed" required>
+                        <input name="billable_hours_ratio" type="number" step="0.01" placeholder="Billable Hours Ratio (0-1)" required>
+                        <input name="avg_login_hours" type="number" step="0.1" placeholder="Avg Login Hours" required>
+                        <input name="unplanned_absences" type="number" placeholder="Unplanned Absences" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Feedback & Growth Metrics</h3>
+                    <div class="form-grid">
+                        <input name="training_hours" type="number" placeholder="Training Hours" required>
+                        <input name="certifications_count" type="number" placeholder="Certifications Count" required>
+                        <input name="internal_hackathons_participated" type="number" placeholder="Hackathons Participated" required>
+                        <input name="job_satisfaction" type="number" placeholder="Job Satisfaction (1-5)" required>
+
+                        <input name="work_life_balance" type="number" placeholder="Work-life Balance (1-5)" required>
+                        <input name="peer_feedback_score" type="number" step="0.1" placeholder="Peer Feedback Score (1-5)" required>
+                        <input name="manager_score" type="number" step="0.1" placeholder="Manager Score (1-5)" required>
+                        <input name="kudos_count" type="number" placeholder="Kudos Count" required>
+                    </div>
+                </div>
+
+                <div class="form-submit-row">
+                    <button type="submit" class="primary-btn big-btn">Predict Performance</button>
+                </div>
+            </form>
+        </section>
+
+        {% if result %}
+        <section class="glass-card result-panel">
+            <div class="section-header">
+                <h2>Prediction Result</h2>
+                <p>Model output with recommendation-focused interpretation.</p>
+            </div>
+
+            <div class="result-layout">
+                <div class="result-main">
+                    <div class="result-badge">{{ result.predicted_band }}</div>
+                    <h3>Prediction Confidence</h3>
+                    <div class="probability-grid">
+                        {% if result.probabilities is mapping %}
+                            {% for key, value in result.probabilities.items() %}
+                            <div class="prob-card">
+                                <span>{{ key }}</span>
+                                <strong>{{ value }}%</strong>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="prob-card full-width">
+                                <span>Probability Output</span>
+                                <strong>{{ result.probabilities }}</strong>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="result-side">
+                    <h3>Recommended Actions</h3>
+                    <ul class="recommend-list">
+                        {% for item in result.recommendations %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>
